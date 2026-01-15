@@ -31,7 +31,7 @@
 ### 1. 安装依赖
 
 ```bash
-pip install -r requirements_gesture.txt
+pip install -r requirements.txt
 ```
 
 **Windows用户注意**：如果安装 `face_recognition` 失败，使用：
@@ -43,29 +43,29 @@ pip install face-recognition
 ### 2. 注册人员
 
 ```bash
-python realtime_quick_start.py --register
+python tools/realtime_quick_start.py --register
 ```
 
 ### 3. 开始识别
 
 ```bash
 # 摄像头实时识别
-python realtime_quick_start.py
+python tools/realtime_quick_start.py
 
 # 指定目标人员
-python realtime_quick_start.py --person 张三
+python tools/realtime_quick_start.py --person 张三
 
 # 高性能模式
-python realtime_quick_start.py --fast
+python tools/realtime_quick_start.py --fast
 ```
 
 ## 📖 详细文档
 
-- **[INDEX.md](INDEX.md)** - 完整索引和导航
-- **[REALTIME_QUICKSTART.md](REALTIME_QUICKSTART.md)** - 快速开始指南
-- **[README_REALTIME.md](README_REALTIME.md)** - 实时系统完整指南
-- **[REALTIME_PERFORMANCE.md](REALTIME_PERFORMANCE.md)** - 性能优化详解
-- **[GESTURE_GUIDE.md](GESTURE_GUIDE.md)** - 手势识别详细指南
+- **[INDEX.md](docs/INDEX.md)** - 完整索引和导航
+- **[REALTIME_QUICKSTART.md](docs/REALTIME_QUICKSTART.md)** - 快速开始指南
+- **[README_REALTIME.md](docs/README_REALTIME.md)** - 实时系统完整指南
+- **[REALTIME_PERFORMANCE.md](docs/REALTIME_PERFORMANCE.md)** - 性能优化详解
+- **[GESTURE_GUIDE.md](docs/GESTURE_GUIDE.md)** - 手势识别详细指南
 
 ## 💡 使用示例
 
@@ -73,31 +73,31 @@ python realtime_quick_start.py --fast
 
 ```bash
 # 基础用法
-python realtime_quick_start.py
+python tools/realtime_quick_start.py
 
 # 高性能模式（35-40 FPS）
-python realtime_quick_start.py --fast
+python tools/realtime_quick_start.py --fast
 
 # 高精度模式（15-20 FPS）
-python realtime_quick_start.py --accurate
+python tools/realtime_quick_start.py --accurate
 ```
 
 ### RTSP视频流
 
 ```bash
-python realtime_quick_start.py --rtsp rtsp://192.168.1.100:554/stream
+python tools/realtime_quick_start.py --rtsp rtsp://192.168.1.100:554/stream
 ```
 
 ### 视频文件处理
 
 ```bash
-python realtime_quick_start.py --video input.mp4 --output output.mp4
+python tools/realtime_quick_start.py --video input.mp4 --output output.mp4
 ```
 
 ### Python API
 
 ```python
-from realtime_gesture_stream import RealtimeGestureStream
+from src.realtime_gesture_stream import RealtimeGestureStream
 
 # 创建识别器
 recognizer = RealtimeGestureStream(skip_frames=1)
@@ -121,24 +121,34 @@ processed_frame, detections, fps = recognizer.process_frame(frame)
 
 ```
 yolo/
-├── realtime_gesture_stream.py    # 实时视频流处理引擎
-├── realtime_quick_start.py       # 快速启动脚本
-├── benchmark_performance.py      # 性能测试工具
-├── utils_realtime.py             # 工具函数集
-├── config_example.py             # 配置示例
-├── gesture_recognition.py        # 基础识别系统
-├── gesture_demo.py               # 交互式演示
-├── gesture_cli.py                # 命令行工具
-├── quick_test.py                 # 系统测试
-├── advanced_gesture_ml.py        # 机器学习模块
-├── requirements_gesture.txt      # 依赖包列表
-└── docs/                         # 文档目录
-    ├── INDEX.md
-    ├── README_REALTIME.md
-    ├── REALTIME_QUICKSTART.md
-    ├── REALTIME_PERFORMANCE.md
-    ├── GESTURE_GUIDE.md
-    └── README_GESTURE.md
+├── src/                          # 源代码
+│   ├── __init__.py
+│   ├── realtime_gesture_stream.py    # 实时视频流处理引擎
+│   ├── gesture_recognition.py        # 基础识别系统
+│   ├── utils_realtime.py             # 工具函数集
+│   └── advanced_gesture_ml.py        # 机器学习模块
+├── tools/                        # 工具脚本
+│   ├── realtime_quick_start.py       # 快速启动脚本
+│   ├── benchmark_performance.py      # 性能测试工具
+│   ├── gesture_demo.py               # 交互式演示
+│   ├── gesture_cli.py                # 命令行工具
+│   └── quick_test.py                 # 系统测试
+├── docs/                         # 文档
+│   ├── INDEX.md
+│   ├── README_REALTIME.md
+│   ├── REALTIME_QUICKSTART.md
+│   ├── REALTIME_PERFORMANCE.md
+│   ├── GESTURE_GUIDE.md
+│   └── README_GESTURE.md
+├── configs/                      # 配置文件
+│   └── config_example.py
+├── examples/                     # 示例代码
+│   └── main.py
+├── tests/                        # 测试代码
+├── models/                       # 模型文件
+├── requirements.txt              # 依赖包
+├── .gitignore
+└── README.md
 ```
 
 ## 🔧 系统要求
@@ -168,17 +178,17 @@ yolo/
 
 ```bash
 # 系统测试
-python quick_test.py
+python tools/quick_test.py
 
 # 性能测试
-python benchmark_performance.py
+python tools/benchmark_performance.py
 
 # 人员管理
-python gesture_cli.py list
-python gesture_cli.py register 张三 photo.jpg
+python tools/gesture_cli.py list
+python tools/gesture_cli.py register 张三 photo.jpg
 
 # 视频处理
-python gesture_cli.py video input.mp4 --output output.mp4
+python tools/gesture_cli.py video input.mp4 --output output.mp4
 ```
 
 ## 📝 版本信息
@@ -188,6 +198,7 @@ python gesture_cli.py video input.mp4 --output output.mp4
 - ⚡ 多种性能优化技术
 - 🎯 RTSP流支持
 - 📊 完整的性能监控
+- 🗂️ 优化的项目结构
 
 ### v1.0 - 基础版
 - 🎉 基础手势识别功能
@@ -213,8 +224,7 @@ python gesture_cli.py video input.mp4 --output output.mp4
 如有问题或建议，请通过以下方式联系：
 
 - GitHub Issues: [https://github.com/azrael-hao/yolo/issues](https://github.com/azrael-hao/yolo/issues)
-- Email: [你的邮箱]
 
 ---
 
-**开始使用**: 查看 [INDEX.md](INDEX.md) 获取完整导航 | [REALTIME_QUICKSTART.md](REALTIME_QUICKSTART.md) 快速上手
+**开始使用**: 查看 [docs/INDEX.md](docs/INDEX.md) 获取完整导航 | [docs/REALTIME_QUICKSTART.md](docs/REALTIME_QUICKSTART.md) 快速上手

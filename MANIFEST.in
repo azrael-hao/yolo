@@ -1,0 +1,21 @@
+# 包含额外文件
+include README.md
+include LICENSE
+include requirements.txt
+include .gitignore
+
+# 包含文档
+recursive-include docs *.md
+
+# 包含配置
+recursive-include configs *.py *.yaml *.json
+
+# 包含示例
+recursive-include examples *.py
+
+# 排除不必要的文件
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude .DS_Store
+global-exclude *.swp
+global-exclude *.log

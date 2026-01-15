@@ -1,0 +1,19 @@
+# 特定人员手势识别系统依赖包
+
+# YOLO 核心库
+ultralytics>=8.0.0
+
+# 计算机视觉
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# 人脸识别
+face-recognition>=1.3.0
+dlib>=19.24.0
+
+# 数据处理
+numpy>=1.24.0
+pillow>=10.0.0
+
+# 其他工具
+scipy>=1.11.0
