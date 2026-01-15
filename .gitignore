@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# YOLO
+runs/
+datasets/
+*.pt
+!yolo11n-pose.pt
+*.weights
+
+# 人脸数据库
+person_db.pkl
+person_*.jpg
+
+# 日志和临时文件
+*.log
+*.tmp
+screenshots/
+debug_frames/
+gesture_events.json
+benchmark_results_*.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 测试文件
+test_*.py
+temp_*.py
