@@ -30,15 +30,23 @@
 
 ### 1. 安装依赖
 
+#### Linux/Mac 用户
+
 ```bash
 pip install -r requirements.txt
 ```
 
-**Windows用户注意**：如果安装 `face_recognition` 失败，使用：
-```bash
-pip install dlib-binary
-pip install face-recognition
+#### Windows 用户（推荐）
+
+```cmd
+# 方法1: 使用自动安装脚本（最简单）
+install_windows.bat
+
+# 方法2: 手动安装
+pip install -r requirements-windows.txt
 ```
+
+**详细说明**: 查看 [INSTALL_WINDOWS.md](INSTALL_WINDOWS.md)
 
 ### 2. 注册人员
 
